@@ -1,0 +1,219 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Mukta', 'Hind', 'Noto Sans Devanagari', sans-serif;
+    --font-sans: 'Noto Sans Devanagari', 'Hind', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+    /* Dusty Rose · Warm Ivory · Lavender · Sage Green · Soft Beige */
+    --canvas: #FAF7F2;
+    --surface: #F0EAE0;
+    --surface-elevated: #FCF9F4;
+    --lavender-soft: #EDE7F4;
+    --sage-soft: #E3EDE7;
+    --rose-soft: #F5E6E8;
+
+    --ink: #231F20;
+    --ink-muted: #645C58;
+    --border-hairline: rgba(35, 31, 32, 0.085);
+
+    --accent-rose: #9E5964;
+    --accent-teal: #54806F;
+    --accent-lavender: #75659B;
+    --accent-ochre: #9C6B3B;
+  }
+
+  .dark {
+    /* Charcoal Dark Mode matching Dusty Rose, Lavender & Sage */
+    --canvas: #151519;
+    --surface: #1D1E24;
+    --surface-elevated: #24252D;
+    --lavender-soft: #252333;
+    --sage-soft: #1E2824;
+    --rose-soft: #2D2124;
+
+    --ink: #F3EFE9;
+    --ink-muted: #A9A29B;
+    --border-hairline: rgba(243, 239, 233, 0.09);
+
+    --accent-rose: #D9929D;
+    --accent-teal: #7FB39D;
+    --accent-lavender: #B5A6DF;
+    --accent-ochre: #DCA46C;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--canvas);
+    background-image:
+      radial-gradient(at 8% 4%, rgba(216, 145, 156, 0.13) 0px, transparent 42%),
+      radial-gradient(at 92% 8%, rgba(169, 154, 212, 0.13) 0px, transparent 40%),
+      radial-gradient(at 50% 96%, rgba(127, 179, 157, 0.1) 0px, transparent 45%);
+    background-attachment: fixed;
+  }
+
+  .dark body {
+    background-image:
+      radial-gradient(at 10% 5%, rgba(217, 146, 157, 0.08) 0px, transparent 42%),
+      radial-gradient(at 90% 8%, rgba(181, 166, 223, 0.08) 0px, transparent 42%),
+      radial-gradient(at 50% 95%, rgba(127, 179, 157, 0.06) 0px, transparent 45%);
+  }
+
+  h1, h2, .font-editorial {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  .font-mono-tabular {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Claymorphism + Soft 3D Extruded Surface */
+.clay-card,
+.neu-surface {
+  background-color: var(--surface-elevated);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  box-shadow:
+    10px 12px 24px rgba(56, 44, 42, 0.075),
+    -6px -6px 16px rgba(255, 255, 255, 0.85),
+    inset 2px 2px 5px rgba(255, 255, 255, 0.9),
+    inset -2px -3px 6px rgba(130, 114, 108, 0.08);
+}
+
+.dark .clay-card,
+.dark .neu-surface {
+  background-color: var(--surface);
+  border: 1px solid rgba(255, 255, 255, 0.075);
+  box-shadow:
+    10px 12px 26px rgba(0, 0, 0, 0.45),
+    -4px -4px 14px rgba(255, 255, 255, 0.03),
+    inset 1px 1px 3px rgba(255, 255, 255, 0.05),
+    inset -2px -3px 8px rgba(0, 0, 0, 0.35);
+}
+
+/* Recessed Claymorphism Well */
+.clay-inset,
+.neu-inset {
+  background-color: var(--surface);
+  border: 1px solid rgba(35, 31, 32, 0.055);
+  box-shadow:
+    inset 4px 4px 10px rgba(72, 58, 54, 0.09),
+    inset -4px -4px 10px rgba(255, 255, 255, 0.8);
+}
+
+.dark .clay-inset,
+.dark .neu-inset {
+  background-color: #121317;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow:
+    inset 4px 4px 10px rgba(0, 0, 0, 0.55),
+    inset -3px -3px 8px rgba(255, 255, 255, 0.025);
+}
+
+/* Tactile Claymorphism Interactive Button */
+.clay-btn {
+  transition:
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 180ms ease;
+  box-shadow:
+    0 6px 14px rgba(64, 46, 48, 0.14),
+    inset 0 2px 3px rgba(255, 255, 255, 0.35),
+    inset 0 -3px 5px rgba(0, 0, 0, 0.12);
+}
+
+.clay-btn:hover {
+  transform: translateY(-1px);
+  box-shadow:
+    0 10px 20px rgba(64, 46, 48, 0.18),
+    inset 0 2px 3px rgba(255, 255, 255, 0.42),
+    inset 0 -3px 5px rgba(0, 0, 0, 0.14);
+}
+
+.clay-btn:active {
+  transform: translateY(1px);
+}
+
+/* Glassmorphism Toolbar, Header, Search & Viewer Overlays */
+.glass-panel {
+  background: rgba(252, 249, 244, 0.72);
+  backdrop-filter: blur(18px) saturate(1.25);
+  -webkit-backdrop-filter: blur(18px) saturate(1.25);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  box-shadow: 0 12px 32px rgba(42, 34, 34, 0.09);
+}
+
+.dark .glass-panel {
+  background: rgba(24, 25, 31, 0.74);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.48);
+}
+
+/* Soft Tinted Clay Accents (Dusty Rose, Lavender, Sage) */
+.clay-tint-rose {
+  background: linear-gradient(145deg, #F7EAEB, #EFE0E2);
+}
+.dark .clay-tint-rose {
+  background: linear-gradient(145deg, #2B2024, #22191C);
+}
+
+.clay-tint-lavender {
+  background: linear-gradient(145deg, #EFEAF7, #E5DEF0);
+}
+.dark .clay-tint-lavender {
+  background: linear-gradient(145deg, #252332, #1D1B28);
+}
+
+.clay-tint-sage {
+  background: linear-gradient(145deg, #E8F1EC, #DDE8E2);
+}
+.dark .clay-tint-sage {
+  background: linear-gradient(145deg, #1E2824, #17201C);
+}
+
+/* Leaflet Dark/Theme Polish */
+.leaflet-container {
+  font-family: var(--font-sans);
+  z-index: 1;
+}
+.leaflet-popup-content-wrapper {
+  border-radius: 16px;
+  background: var(--surface-elevated);
+  color: var(--ink);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
+}
+.leaflet-popup-tip {
+  background: var(--surface-elevated);
+}
+
+/* Subtle 3D Flashcard Flip */
+.perspective-1000 {
+  perspective: 1000px;
+}
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+.backface-hidden {
+  backface-visibility: hidden;
+}
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

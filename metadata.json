@@ -1,0 +1,8 @@
+{
+  "name": "Remix भूगोल एटलस (BHUGOL ATLAS)",
+  "description": "संपूर्ण हिंदी विज़ुअल भूगोल शिक्षण मंच — संवादात्मक मानचित्र, उपग्रह दृश्य, 3D पृथ्वी अन्वेषण और SSC CGL एवं रेलवे NTPC अभ्यास।",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
